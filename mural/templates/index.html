@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MURAL NATAL DA SKY</title>
+    <style>
+        body {
+            background-color: white;
+            color: blue;
+            text-align: black;
+            font-family: Arial;
+        }
+
+        p{
+           background-color: white;
+           color: red;
+           padding: 15px;
+           border-radius: 10px;
+           max-width: 500px;
+           margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+     <h1>MURAL DA SKY</h1>
+	 <p>Escreva recados no mural
+         <form method="post">
+         <input type="text" name="env_recado" placeholder="Escreva seu recado..." required pattern=".*\S.*" title="Digite algo além de espaços!">
+         <button type="submit">enviar</button>
+         <input type="text" name="enviou" placeholder="Escreva seu nome..." required pattern=".*\S.*" title="Digite algo além de espaços!
+     </form>
+     {% for recado in recados %}
+          <p>{{recado.nome}} : {{recado.mensagem}}</p>
+     {% endfor %}
+
+</body>
+</html>
